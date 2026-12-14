@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1f1410">
 <title>sweatsunday 상세 페이지</title>
-<meta name="claude:search" content="일요일 원데이 크로스핏 sweatsunday를 소개하는 휴대폰용 스토리 카드형 상세 페이지입니다. 카드를 옆으로 넘기며 대상, 보드게임 말판 모양의 수업 FLOW, 참가 후기, 체육관 사진, 약도와 샤워·주차 안내를 봅니다. 아래에 신청 버튼이 고정되어 있습니다.">
+<meta name="claude:search" content="일요일 원데이 크로스핏 sweatsunday를 소개하는 휴대폰용 스토리 카드형 상세 페이지입니다. 카드를 옆으로 넘기며 대상, 보드게임 말판 모양의 수업 FLOW, 참가 후기, 체육관 사진, 오픈 프로모션 가격, 약도와 샤워·주차 안내를 봅니다. 오른쪽 아래에 떠 있는 신청 버튼이 있습니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -13,8 +13,8 @@
 :root{color-scheme:light;--red:#b3261e;--deep:#7e1a13;--org:#f39a16;--peach:#f6cfae;--paper:#fbf4e8;--ink:#2b1712;--mute:#7b655a;--line:#e6d6c2;
  --disp:"Black Han Sans","Noto Sans KR",sans-serif}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:#1f1410}
-body{color:#fff;font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;letter-spacing:-.01em;overflow-x:clip;word-break:keep-all;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+html,body{margin:0;background:#1f1410;height:100%}
+body{color:#fff;font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;letter-spacing:-.01em;word-break:keep-all;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
 img{max-width:100%;height:auto;display:block;-webkit-user-drag:none}
 h2{margin:0;font:400 clamp(30px,8.6vw,38px)/1.12 var(--disp);letter-spacing:0}
 p{margin:0}
@@ -22,44 +22,45 @@ a{color:inherit}
 button{font:inherit;cursor:pointer;color:inherit;background:none;border:0}
 :focus-visible{outline:3px solid var(--org);outline-offset:3px}
 
-.stage{max-width:440px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top,0px)) 10px 0}
+.stage{flex:1;min-height:0;width:100%;max-width:440px;margin:0 auto;display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(4px + env(safe-area-inset-bottom,0px))}
 .bars{display:flex;gap:3px;margin:0 2px 8px}
 .bars i{flex:1;height:3px;background:rgba(255,255,255,.22)}
 .bars i.on{background:#fff}
-.deck{display:flex;overflow-x:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;scroll-snap-type:x mandatory;gap:10px;scrollbar-width:none;overscroll-behavior-x:contain}
+.deck{flex:1;min-height:0;display:flex;overflow-x:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;scroll-snap-type:x mandatory;gap:10px;scrollbar-width:none;overscroll-behavior-x:contain}
 .deck::-webkit-scrollbar{display:none}
 .deck *{touch-action:pan-y}
-.card{flex:none;width:100%;min-height:min(78vh,740px);scroll-snap-align:start;border-radius:14px;padding:26px 22px 24px;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);overflow:hidden;position:relative}
+.card{flex:none;width:100%;height:100%;overflow-y:auto;scrollbar-width:none;scroll-snap-align:start;border-radius:14px;padding:26px 22px 24px;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);position:relative}
+.card::-webkit-scrollbar{display:none}
 .card.r{background:var(--red);color:#fff}
-.ctl{display:flex;justify-content:space-between;align-items:center;padding:6px 2px 10px;font-size:14px}
+.ctl{display:flex;align-items:center;gap:2px;height:64px;padding:0 120px 0 0;font-size:14px}
 .ctl button{min-height:44px;padding:0 6px;color:rgba(255,255,255,.75);font-weight:600}
-.ctl span{color:rgba(255,255,255,.45);font-variant-numeric:tabular-nums}
+.ctl span{color:rgba(255,255,255,.45);font-variant-numeric:tabular-nums;padding:0 8px}
 
 /* 1 */
-.c1{padding:34px 0 38px;text-align:center;justify-content:space-between}
+.c1{padding:clamp(18px,4vh,34px) 0 clamp(20px,4.5vh,38px);text-align:center;justify-content:space-between}
 .c1 .top{padding:0 22px}
-.c1 .logo{width:68%;max-width:270px;margin:0 auto}
-.c1 .grp{width:100%;margin:22px 0;mix-blend-mode:multiply}
-.c1 h2{margin:0 22px;color:var(--ink);font-size:clamp(32px,9.4vw,42px)}
+.c1 .logo{width:auto;height:clamp(90px,19vh,190px);margin:0 auto}
+.c1 .grp{width:100%;flex:1;min-height:0;object-fit:contain;margin:clamp(10px,2.5vh,22px) 0;mix-blend-mode:multiply}
+.c1 h2{margin:0 16px;color:var(--ink);font-size:min(8.6vw,38px);white-space:nowrap}
 .c1 h2 b{font-weight:400;color:var(--red)}
 
 /* 2 */
 .c2 ol{list-style:none;padding:0;margin:20px 0 0;border-top:2px solid #fff}
-.c2 li{padding:16px 0;border-bottom:1px solid rgba(255,255,255,.3);font-size:19px;font-weight:700;line-height:1.35}
+.c2 li{padding:clamp(10px,2vh,16px) 0;border-bottom:1px solid rgba(255,255,255,.3);font-size:19px;font-weight:700;line-height:1.35}
 .c2 li span{display:block;font-size:15px;font-weight:400;color:#ffdcd0;margin-top:4px}
-.c2 .pic{margin:22px -22px -24px;flex:1;min-height:170px;background:center 40%/cover no-repeat}
+.c2 .pic{margin:clamp(12px,2.5vh,22px) -22px -24px;flex:1;min-height:90px;background:center 40%/cover no-repeat}
 
 /* 3 */
 .c3 h2{font-size:clamp(50px,15vw,64px);line-height:.95;color:var(--red)}
 .c3 .tot{margin-top:8px;font-size:15px;color:var(--mute)}
-.c3 .board{margin:22px -8px 0}
-.c3 .board svg{display:block;width:100%;height:auto}
+.c3 .board{flex:1;min-height:0;margin:clamp(10px,2.5vh,22px) -8px 0;display:flex}
+.c3 .board svg{display:block;width:100%;height:100%;max-height:400px}
 .c3 .note{margin-top:auto;padding-top:14px;font-size:13px;color:var(--mute)}
 
 /* 4·5 공통 스크롤 영역 */
 .sub{font-size:14px;margin-top:8px;opacity:.75}
 .sbox::-webkit-scrollbar{display:none}
-.sbox{scrollbar-width:none;flex:1;margin:16px -22px 0;padding:0 22px;overflow-y:auto;overscroll-behavior:contain;max-height:calc(min(78vh,740px) - 170px)}
+.sbox{scrollbar-width:none;flex:1;margin:16px -22px 0;padding:0 22px;overflow-y:auto;overscroll-behavior:contain;min-height:0}
 .rv article{padding:16px 0;border-top:1px solid rgba(255,255,255,.28)}
 .rv article:first-child{border-top:2px solid #fff}
 .rv time{display:block;font-size:13px;color:#ffcdbd;margin-bottom:6px;font-variant-numeric:tabular-nums}
@@ -69,23 +70,50 @@ button{font:inherit;cursor:pointer;color:inherit;background:none;border:0}
 .ph img{width:100%}
 
 /* 6 */
-.map{display:block;width:calc(100% + 44px);max-width:none;height:auto;margin:18px -22px 0}
-.addr{margin-top:14px;font-weight:700;font-size:16px}
+.mapw{flex:1;min-height:130px;max-height:380px;margin:clamp(10px,2vh,18px) -22px 0;background:#efebe3}
+.map{display:block;width:100%;height:100%}
+.addr{margin-top:12px;font-weight:700;font-size:16px}
 .go{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden}
 .go a,.go button{min-height:48px;display:grid;place-items:center;font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap;color:var(--ink)}
 .go>*+*{border-left:1.5px solid var(--ink)}
 .go button{background:var(--ink);color:#fff}
-.facts{margin-top:18px;border-top:2px solid var(--ink)}
-.facts div{display:grid;grid-template-columns:72px 1fr;gap:8px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.facts{margin-top:14px;border-top:2px solid var(--ink)}
+.facts div{display:grid;grid-template-columns:56px 1fr;gap:8px;padding:clamp(7px,1.4vh,12px) 0;border-bottom:1px solid var(--line);font-size:15px}
 .facts b{color:var(--red)}
 .facts span{color:var(--ink);line-height:1.5}
 
-/* 신청 바: 하단 고정 */
-.cta{position:fixed;z-index:15;left:0;right:0;bottom:0;background:#1f1410;padding:8px max(10px,calc(50% - 210px)) calc(8px + env(safe-area-inset-bottom,0px))}
-.cta a{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:10px;background:var(--org);color:var(--ink);text-decoration:none;font:400 20px/1 var(--disp)}
-.cta small{font:600 13px/1 "Noto Sans KR",sans-serif;color:var(--deep)}
-.toast{position:fixed;z-index:30;left:50%;bottom:90px;transform:translateX(-50%);background:#fff;color:var(--ink);padding:10px 16px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap;font-size:14px}
+/* 6 가격 */
+.c6 .kick{font-size:12px;font-weight:800;letter-spacing:.14em;color:#ffd2c4}
+.c6 h2{margin-top:6px}
+.c6 .until{align-self:flex-start;margin-top:12px;background:var(--org);color:var(--ink);font-weight:800;font-size:13px;line-height:1;padding:7px 10px;transform:rotate(-2deg)}
+.price{display:grid;grid-template-columns:1fr 1fr;margin-top:clamp(14px,3vh,26px);border-top:2px solid #fff;border-bottom:2px solid #fff}
+.price>div{padding:clamp(10px,2vh,16px) 0}
+.price>div+div{border-left:1px solid rgba(255,255,255,.35);padding-left:16px}
+.price .nm{display:block;font-size:16px;font-weight:800}
+.price s{display:block;font-size:13px;color:#ffcdbd;margin-top:2px}
+.price b{display:block;font:400 clamp(34px,10vw,42px)/1.05 var(--disp);margin-top:4px}
+.price b small{font:700 15px "Noto Sans KR",sans-serif;margin-left:2px}
+.price em{display:inline-block;margin-top:8px;font-style:normal;font-size:12.5px;font-weight:700;color:var(--ink);background:#ffd38a;padding:2px 6px}
+.c6 .lh{margin-top:clamp(14px,3vh,24px);font-size:15px;font-weight:800}
+.rules{list-style:none;margin:8px 0 0;padding:0;counter-reset:r}
+.rules li{counter-increment:r;display:grid;grid-template-columns:24px 1fr;padding:clamp(6px,1.3vh,10px) 0;border-top:1px solid rgba(255,255,255,.3);font-size:14.5px;line-height:1.45}
+.rules li::before{content:counter(r);font:400 17px/1.3 var(--disp);color:var(--org)}
+
+/* 떠 있는 신청 버튼 */
+.fab{position:fixed;z-index:20;right:max(14px,calc(50% - 206px));bottom:calc(10px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:8px;height:52px;padding:0 20px 0 18px;border-radius:26px;background:var(--org);color:var(--ink);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);text-decoration:none;font:400 19px/1 var(--disp)}
+.fab:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.fab svg{width:18px;height:18px}
+.toast{position:fixed;z-index:30;left:50%;bottom:76px;transform:translateX(-50%);background:#fff;color:var(--ink);padding:10px 16px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap;font-size:14px}
 .toast.on{opacity:1}
+@media (max-height:700px){
+ .card{padding:18px 18px 16px}
+ h2{font-size:clamp(26px,7.6vw,32px)}
+ .c3 h2{font-size:clamp(40px,12vw,50px)}
+ .c2 li{font-size:17px}.c2 li span{font-size:14px}
+ .c2 .pic,.sbox,.ph,.mapw{margin-left:-18px;margin-right:-18px}
+ .c2 .pic{margin-bottom:-16px}
+ .ctl{height:58px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -130,9 +158,25 @@ button{font:inherit;cursor:pointer;color:inherit;background:none;border:0}
    <div class="sbox"><div class="ph" id="ph"></div></div>
   </section>
 
-  <section class="card c6">
+  <section class="card r c6">
+   <p class="kick">OPEN PROMOTION</p>
+   <h2>오픈 프로모션 가격</h2>
+   <p class="until">1월 구매분까지 적용</p>
+   <div class="price">
+    <div><span class="nm">1회권</span><s>정가 30,000원</s><b>25,000<small>원</small></b><em>5,000원 할인</em></div>
+    <div><span class="nm">4회권</span><s>정가 100,000원</s><b>90,000<small>원</small></b><em>10,000원 할인</em></div>
+   </div>
+   <p class="lh">4회권 이용 전 확인해 주세요</p>
+   <ol class="rules">
+    <li>첫 참여일을 포함해 8번의 일요일 안에 사용</li>
+    <li>기간 내 미사용 횟수는 소멸되며 환불 불가</li>
+    <li>운영자 휴강 시 이용 기간 자동 연장</li>
+   </ol>
+  </section>
+
+  <section class="card c7">
    <h2>오시는 길</h2>
-   <svg class="map" viewBox="0 0 600 520" role="img" aria-label="약도: 이수역과 사당역 사이 동작대로 서쪽, 동작대로13길에 얼티밋트레이닝 사당/이수점이 있습니다.">
+   <div class="mapw"><svg class="map" viewBox="0 0 600 520" preserveAspectRatio="xMidYMid meet" role="img" aria-label="약도: 이수역과 사당역 사이 동작대로 서쪽, 동작대로13길에 얼티밋트레이닝 사당/이수점이 있습니다.">
     <rect width="600" height="520" fill="#efebe3"/>
     <path d="M462 300h120v110H462z" fill="#dfe8d5"/>
     <g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
@@ -154,7 +198,7 @@ button{font:inherit;cursor:pointer;color:inherit;background:none;border:0}
     <g transform="translate(352 258)"><ellipse cx="0" cy="2" rx="12" ry="4.5" fill="#000" opacity=".2"/><path d="M0 0 C-7-12 -21-22 -21-38 A21 21 0 0 1 21-38 C21-22 7-12 0 0Z" fill="#d93a2b" stroke="#a52418" stroke-width="1.5"/><circle cx="0" cy="-38" r="8" fill="#fff"/></g>
     <text x="326" y="258" text-anchor="end" font-size="24" font-weight="700" fill="#2b2622" paint-order="stroke" stroke="#efebe3" stroke-width="6">얼티밋트레이닝</text>
     <text x="326" y="282" text-anchor="end" font-size="19" fill="#4a423b" paint-order="stroke" stroke="#efebe3" stroke-width="6">사당/이수점</text>
-   </svg>
+   </svg></div>
    <p class="addr">서울특별시 동작구 동작대로13길 12, 지하 1층</p>
    <div class="go">
     <a id="nvm" target="_blank" rel="noopener noreferrer">네이버 지도</a>
@@ -170,7 +214,7 @@ button{font:inherit;cursor:pointer;color:inherit;background:none;border:0}
  </div>
  <div class="ctl"><button type="button" id="pv">← 이전</button><span id="ct"></span><button type="button" id="nx">다음 →</button></div>
 </div>
-<div class="cta"><a href="#" id="go">일요일 원데이 신청하기 <small>혼자 와도 · 처음이어도 OK</small></a></div>
+<a href="#" id="go" class="fab">신청하기<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4.5 14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 <div class="toast" id="to" role="status"></div>
 
 <script>
