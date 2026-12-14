@@ -210,7 +210,7 @@ button{font:inherit;cursor:pointer;color:inherit;background:none;border:0}
 
  </div>
 </div>
-<a href="#" id="go" class="fab">신청하기<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4.5 14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a href="https://open.kakao.com/o/sFe6Rp1i" id="go" class="fab" target="_blank" rel="noopener noreferrer">신청하기<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4.5 14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 <div class="toast" id="to" role="status"></div>
 
 <script>
@@ -272,7 +272,6 @@ let wl=0;deck.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.delt
 deck.addEventListener('dragstart',e=>e.preventDefault());
 addEventListener('resize',()=>deck.scrollTo({left:last*(deck.clientWidth+10)}));
 
-$('go').addEventListener('click',e=>{e.preventDefault();toast('신청 링크를 받으면 여기에 연결할게요')});
 const Q=encodeURIComponent('얼티밋트레이닝 이수점');
 $('nvm').href='https://map.naver.com/p/search/'+Q;$('kkm').href='https://map.kakao.com/?q='+Q;
 $('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('서울특별시 동작구 동작대로13길 12');toast('주소를 복사했어요')}catch(err){toast('복사가 막혀 있어요. 주소를 길게 눌러 복사해 주세요')}});
