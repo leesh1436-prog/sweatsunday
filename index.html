@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f1410">
+<title>sweatsunday 상세 페이지</title>
+<meta name="claude:search" content="일요일 원데이 크로스핏 sweatsunday를 소개하는 휴대폰용 스토리 카드형 상세 페이지입니다. 카드를 옆으로 넘기며 대상, 보드게임 말판 모양의 수업 FLOW, 참가 후기, 체육관 사진, 약도와 샤워·주차 안내를 봅니다. 아래에 신청 버튼이 고정되어 있습니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--red:#b3261e;--deep:#7e1a13;--org:#f39a16;--peach:#f6cfae;--paper:#fbf4e8;--ink:#2b1712;--mute:#7b655a;--line:#e6d6c2;
+ --disp:"Black Han Sans","Noto Sans KR",sans-serif}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#1f1410}
+body{color:#fff;font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;letter-spacing:-.01em;overflow-x:clip;word-break:keep-all;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+img{max-width:100%;height:auto;display:block;-webkit-user-drag:none}
+h2{margin:0;font:400 clamp(30px,8.6vw,38px)/1.12 var(--disp);letter-spacing:0}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;cursor:pointer;color:inherit;background:none;border:0}
+:focus-visible{outline:3px solid var(--org);outline-offset:3px}
+
+.stage{max-width:440px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top,0px)) 10px 0}
+.bars{display:flex;gap:3px;margin:0 2px 8px}
+.bars i{flex:1;height:3px;background:rgba(255,255,255,.22)}
+.bars i.on{background:#fff}
+.deck{display:flex;overflow-x:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;scroll-snap-type:x mandatory;gap:10px;scrollbar-width:none;overscroll-behavior-x:contain}
+.deck::-webkit-scrollbar{display:none}
+.deck *{touch-action:pan-y}
+.card{flex:none;width:100%;min-height:min(78vh,740px);scroll-snap-align:start;border-radius:14px;padding:26px 22px 24px;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);overflow:hidden;position:relative}
+.card.r{background:var(--red);color:#fff}
+.ctl{display:flex;justify-content:space-between;align-items:center;padding:6px 2px 10px;font-size:14px}
+.ctl button{min-height:44px;padding:0 6px;color:rgba(255,255,255,.75);font-weight:600}
+.ctl span{color:rgba(255,255,255,.45);font-variant-numeric:tabular-nums}
+
+/* 1 */
+.c1{padding:34px 0 38px;text-align:center;justify-content:space-between}
+.c1 .top{padding:0 22px}
+.c1 .logo{width:68%;max-width:270px;margin:0 auto}
+.c1 .grp{width:100%;margin:22px 0;mix-blend-mode:multiply}
+.c1 h2{margin:0 22px;color:var(--ink);font-size:clamp(32px,9.4vw,42px)}
+.c1 h2 b{font-weight:400;color:var(--red)}
+
+/* 2 */
+.c2 ol{list-style:none;padding:0;margin:20px 0 0;border-top:2px solid #fff}
+.c2 li{padding:16px 0;border-bottom:1px solid rgba(255,255,255,.3);font-size:19px;font-weight:700;line-height:1.35}
+.c2 li span{display:block;font-size:15px;font-weight:400;color:#ffdcd0;margin-top:4px}
+.c2 .pic{margin:22px -22px -24px;flex:1;min-height:170px;background:center 40%/cover no-repeat}
+
+/* 3 */
+.c3 h2{font-size:clamp(50px,15vw,64px);line-height:.95;color:var(--red)}
+.c3 .tot{margin-top:8px;font-size:15px;color:var(--mute)}
+.c3 .board{margin:22px -8px 0}
+.c3 .board svg{display:block;width:100%;height:auto}
+.c3 .note{margin-top:auto;padding-top:14px;font-size:13px;color:var(--mute)}
+
+/* 4·5 공통 스크롤 영역 */
+.sub{font-size:14px;margin-top:8px;opacity:.75}
+.sbox::-webkit-scrollbar{display:none}
+.sbox{scrollbar-width:none;flex:1;margin:16px -22px 0;padding:0 22px;overflow-y:auto;overscroll-behavior:contain;max-height:calc(min(78vh,740px) - 170px)}
+.rv article{padding:16px 0;border-top:1px solid rgba(255,255,255,.28)}
+.rv article:first-child{border-top:2px solid #fff}
+.rv time{display:block;font-size:13px;color:#ffcdbd;margin-bottom:6px;font-variant-numeric:tabular-nums}
+.rv p{font-size:15px;line-height:1.7}
+.c4 .src{font-size:12.5px;color:#ffd2c4;margin-top:12px;line-height:1.5}
+.ph{display:grid;gap:6px;margin:0 -22px}
+.ph img{width:100%}
+
+/* 6 */
+.map{display:block;width:calc(100% + 44px);max-width:none;height:auto;margin:18px -22px 0}
+.addr{margin-top:14px;font-weight:700;font-size:16px}
+.go{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden}
+.go a,.go button{min-height:48px;display:grid;place-items:center;font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap;color:var(--ink)}
+.go>*+*{border-left:1.5px solid var(--ink)}
+.go button{background:var(--ink);color:#fff}
+.facts{margin-top:18px;border-top:2px solid var(--ink)}
+.facts div{display:grid;grid-template-columns:72px 1fr;gap:8px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.facts b{color:var(--red)}
+.facts span{color:var(--ink);line-height:1.5}
+
+/* 신청 바: 하단 고정 */
+.cta{position:fixed;z-index:15;left:0;right:0;bottom:0;background:#1f1410;padding:8px max(10px,calc(50% - 210px)) calc(8px + env(safe-area-inset-bottom,0px))}
+.cta a{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:10px;background:var(--org);color:var(--ink);text-decoration:none;font:400 20px/1 var(--disp)}
+.cta small{font:600 13px/1 "Noto Sans KR",sans-serif;color:var(--deep)}
+.toast{position:fixed;z-index:30;left:50%;bottom:90px;transform:translateX(-50%);background:#fff;color:var(--ink);padding:10px 16px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap;font-size:14px}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="stage">
+ <div class="bars" id="bars"></div>
+ <div class="deck" id="deck" tabindex="0" aria-label="스토리 카드, 옆으로 넘겨 보세요">
+
+  <section class="card c1">
+   <div class="top">
+    <img class="logo" src="img/logo-stack.png" alt="sweat sunday, 주말을 적셔라" width="524" height="409">
+   </div>
+   <img class="grp" src="img/group2.webp" alt="스웻선데이에 함께 운동한 참가자들의 단체 사진">
+   <h2>혼자 와도 함께 해내는,<br><b>일요일 크로스핏</b></h2>
+  </section>
+
+  <section class="card r c2">
+   <h2>아래 해당되시나요?</h2>
+   <ol>
+    <li>크로스핏이 처음이라 망설였던 분<span>어렵지 않은 동작들로 구성되어있어요.</span></li>
+    <li>혼자서 운동을 해본 적 없으신 분들<span>같이 하면 지루할 틈이 없어요.</span></li>
+    <li>일요일을 알차게 보내고 싶은 분<span>평일이 바쁘시다면, 주말에!</span></li>
+   </ol>
+   <div class="pic" style="background-image:url(img/rowers.jpg)" role="img" aria-label="팀원과 함께 로잉하는 수업 모습"></div>
+  </section>
+
+  <section class="card c3">
+   <h2>수업<br>FLOW</h2>
+   <p class="tot">총 80분</p>
+   <div class="board" id="board"></div>
+   <p class="note">당일 수업에 따라 흐름이 조금 바뀔 수 있어요.</p>
+  </section>
+
+  <section class="card r c4">
+   <h2>다녀온 분들의 말</h2>
+   <div class="sbox"><div class="rv" id="rv"></div></div>
+   <p class="src">스웻선데이 기존 참가 후기 · 원문 그대로<br>후기에 언급된 수업 시간과 구성은 당시 운영 기준입니다.</p>
+  </section>
+
+  <section class="card c5">
+   <h2>여기서 운동해요</h2>
+   <div class="sbox"><div class="ph" id="ph"></div></div>
+  </section>
+
+  <section class="card c6">
+   <h2>오시는 길</h2>
+   <svg class="map" viewBox="0 0 600 520" role="img" aria-label="약도: 이수역과 사당역 사이 동작대로 서쪽, 동작대로13길에 얼티밋트레이닝 사당/이수점이 있습니다.">
+    <rect width="600" height="520" fill="#efebe3"/>
+    <path d="M462 300h120v110H462z" fill="#dfe8d5"/>
+    <g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+     <path d="M0 220 L120 214 L250 226 L384 224"/><path d="M30 300 L180 292 L270 290 L384 288"/><path d="M0 380 L140 372 L250 378 L384 376"/>
+     <path d="M90 120 L96 214 L100 292 L94 372 L104 452"/><path d="M180 140 L176 222 L180 292 L186 372 L178 452"/><path d="M268 150 L262 226 L270 290 L266 376 L272 452"/>
+     <path d="M416 150 L560 158 M416 240 L600 248 M416 330 L462 334 M416 420 L600 426 M500 160 L496 248 L500 300"/><path d="M330 226 L332 288"/>
+    </g>
+    <path d="M0 160 C120 146 260 130 400 112 S520 94 600 86" fill="none" stroke="#fff" stroke-width="12"/>
+    <path d="M0 470 H600" stroke="#f3dc98" stroke-width="22"/><path d="M0 470 H600" stroke="#fffbea" stroke-width="16"/>
+    <path d="M400 0 V520" stroke="#f3dc98" stroke-width="30"/><path d="M400 0 V520" stroke="#fffbea" stroke-width="24"/>
+    <path d="M0 160 C120 146 260 130 400 112 S520 94 600 86" fill="none" stroke="#747f00" stroke-width="4" opacity=".85"/>
+    <path d="M400 0 V520" stroke="#00a5de" stroke-width="4" opacity=".85"/><path d="M0 470 H600" stroke="#00a84d" stroke-width="4" opacity=".85"/>
+    <g fill="#8d8579" font-size="21" paint-order="stroke" stroke="#fffbea" stroke-width="5"><text transform="translate(392 300) rotate(90)">동작대로</text><text x="150" y="320" stroke="#efebe3" font-size="19">동작대로13길</text></g>
+    <g font-size="21" fill="#8d8579"><text x="112" y="200">사당1동 주민센터</text><text x="424" y="212">뚜레쥬르</text><text x="424" y="296">방배경찰서</text><text x="290" y="360">다이소</text></g>
+    <g font-weight="700">
+     <rect x="410" y="74" width="170" height="44" rx="22" fill="#fff" stroke="#d9d2c6" stroke-width="1.5"/><circle cx="433" cy="96" r="14" fill="#00a5de"/><text x="433" y="103" font-size="18" fill="#fff" text-anchor="middle">4</text><circle cx="463" cy="96" r="14" fill="#747f00"/><text x="463" y="103" font-size="18" fill="#fff" text-anchor="middle">7</text><text x="485" y="104" font-size="23" fill="#3a3530">이수역</text>
+     <rect x="410" y="436" width="170" height="44" rx="22" fill="#fff" stroke="#d9d2c6" stroke-width="1.5"/><circle cx="433" cy="458" r="14" fill="#00a84d"/><text x="433" y="465" font-size="18" fill="#fff" text-anchor="middle">2</text><circle cx="463" cy="458" r="14" fill="#00a5de"/><text x="463" y="465" font-size="18" fill="#fff" text-anchor="middle">4</text><text x="485" y="466" font-size="23" fill="#3a3530">사당역</text>
+    </g>
+    <g transform="translate(352 258)"><ellipse cx="0" cy="2" rx="12" ry="4.5" fill="#000" opacity=".2"/><path d="M0 0 C-7-12 -21-22 -21-38 A21 21 0 0 1 21-38 C21-22 7-12 0 0Z" fill="#d93a2b" stroke="#a52418" stroke-width="1.5"/><circle cx="0" cy="-38" r="8" fill="#fff"/></g>
+    <text x="326" y="258" text-anchor="end" font-size="24" font-weight="700" fill="#2b2622" paint-order="stroke" stroke="#efebe3" stroke-width="6">얼티밋트레이닝</text>
+    <text x="326" y="282" text-anchor="end" font-size="19" fill="#4a423b" paint-order="stroke" stroke="#efebe3" stroke-width="6">사당/이수점</text>
+   </svg>
+   <p class="addr">서울특별시 동작구 동작대로13길 12, 지하 1층</p>
+   <div class="go">
+    <a id="nvm" target="_blank" rel="noopener noreferrer">네이버 지도</a>
+    <a id="kkm" target="_blank" rel="noopener noreferrer">카카오맵</a>
+    <button type="button" id="cp">주소 복사</button>
+   </div>
+   <div class="facts">
+    <div><b>샤워</b><span>가능 · 샴푸, 바디워시, 드라이기, 수건</span></div>
+    <div><b>주차</b><span>1시간 30분 지원, 이후 15분당 1,000원</span></div>
+   </div>
+  </section>
+
+ </div>
+ <div class="ctl"><button type="button" id="pv">← 이전</button><span id="ct"></span><button type="button" id="nx">다음 →</button></div>
+</div>
+<div class="cta"><a href="#" id="go">일요일 원데이 신청하기 <small>혼자 와도 · 처음이어도 OK</small></a></div>
+<div class="toast" id="to" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let tt;const toast=m=>{const t=$('to');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1900)};
+
+/* 후기: 원문 그대로 */
+const REV=[
+ ['2022년 10월 17일','완전 매주 규칙적으로 참여하지 못하는데도 조금씩 체력이 늘어나고 있는 것 같아요 그리고 각자 개인 체력에 맞게 조절하여 운동 가능하기 때문에 너나 할거없이 모두가 힘들게되니 서로서로를 이해하게되고 응원하게 되는것같아요 ㅋㅋ 그런 분위기가 또 가게 만드는 매력이 있습니다. 체력 저질이어도, 남들이 크로스핏 힘들다고 겁줘도 한번 도전해볼만합니다! 앞으로도 시간될때마다 참석하겠습니당!'],
+ ['2023년 01월 15일','코시국으로 확찐자가 되어 새해에 운동한번 해보자고 해서 원데이 신청했어요. 왕복 2시간 걸려서 망설이긴 했는데 평이 좋아서 참여 했습니다. 후기대로 혼자 가도 안뻘쭘해요. 운이 좋게도? 그날 파트너분이 에너지가 너무 넘치셔서 포기 않고 그날 와드를 다 했어요. (파트너는 랜덤) 일주일치 칼로리 탈탈 털고 왔습니다. 다음에 또 참여 할게요!!!'],
+ ['2023년 02월 19일','평소 운동량 0인 저질체력인 제가 오늘 총 세번째 오게 되었는데 이젠 조금 덜저질체력으로 진화된 거 같습니다.. 각자의 운동량 등에 맞추어 운동을 진행시켜 주셔서 저같은 초보자분들도 쉽게 따라하실 수 있고 운동 후 큰 만족감으로 하루를 시작하거나 마감하실 수 있을 겁니다. 매주 참석하기엔 스케줄 상 어렵지만 최대한 참석하도록 노력해보겠습니다!'],
+ ['2023년 02월 19일','크로스핏은 첫 체험이었는데 파트너와 함께 운동을 하니 동기부여도 되고 재밌었습니다! 부상 안 입고 바른 자세로 하도록 잘 체크해 주신 코치님 감사합니다. 집과 거리가 멀어 고민했는데 후회되지 않게 즐거운 경험이었고 다음에도 시간 되면 또 참여하겠습니다!'],
+ ['','스웻선데이 참여 못하는 동안 너무너무 하고 싶었고.... 스웻선데이 안했던 일요일을 얼마나 의미없이 보냈는지 지금 다시 시작하며 절실히 느끼고 있습니다! 확실히 오전에 스웻선데이에서 운동을 해야 일요일이 보람차고 새로운 한주를 더 활기차게 시작하는거같아요😊 운동도 전신을 골고루 사용하고 유산소 무산소 다 하는데 어쩜니 재미지게 짜주시는지., 웜업부터 마지막 쿨다운까지 100분이 10분처럼 지나가는거 같아요ㅎㅎ항상 시간가는줄 모르고 재밌고 알차게 운동합니다! 동작 알려주시면서 개개인을 딱 파악하셔서 무게설정, 자세수정 다 해주시니 오히려 운동을 더 잘하게 되는거같아요ㅎㅎ 오늘은 굉장히 밝으신 분과 파트너가 되어 진짜 100분동안 웃다가 운동하고 집에 갑니다! 이 가격에 이렇게 제대로 … 동하고 재밌는거 스웻선데이 최고입니다👍👍👍👍'],
+ ['2022년 11월 27일','거리가 좀 멀어서 항상 고민하다가 신청해봤는데 지금까지 고민한 제가 후회 되네요 이렇게 재미있을줄이야!!! 원래 크로스핏을 하고 있었지만 코치님의 자세한 설명이 다시 한번 자세를 돌아보게 하는 설명이였어요!! 또한 여자친구랑 같이 했는데 처음 크로스핏을 해보는 여자친구도 쉽게 따라 할수있게 설명해주셔서 너무 좋았어요!! 운동 강도도 크로스핏을 처음해보시는분들 부터 경험있으신분들까지 다양하게 정할수있어서 너무 쉽지도 않고 어렵지도 않고 딱 좋았습니다! 또 사진도 너무너무 많이 찍어주시고 순간포착 사진을 보면 재미있고 추억에 많이 남을거같아요! 고민하고 있으신분들 당장 고민 멈추시고 일단 신청하세요!! 혼자가도 충분히 재미있게 즐길수 있습니다 일요일에도 이렇게 재미있는 운동할수 있어… 감사합니다👍'],
+ ['2022년 11월 20일','지난주에 휴강이여서 너무 아쉬웠는데 오늘 스웻선데이와 함께여서 즐거운 시간이였습니다. 오늘 코치님의 추천으로 고급으로 무게 올려서 해봤는데 코치님 말씀 듣기를 잘한거 같아요! 무게를 올려서 하니 적당히 힘들면서 운동하는 느낌 팍팍입니다🤪 오늘 운동하시는 분들이 많았는데 이렇게 한명한명씩 봐주시며 개인에 맞게 해주시니 개인피티처럼 더 자신에 맞게 제대로 운동할 수 있어요ㅎㅎ 클린이란 동작도 오늘 처음 접해봤는데 단계단계 나누어서 알려주시니 아직 어색하기는 해도 이해가 쏙쏙 되었어요! 매주 같은 동작, 운동만 하는게 아니라 오늘처럼 새로운 동작을 배울 수 있어서 지루할 틈 없이 100분이 재미도 쏠쏠했어요^^ 혼자 가지만 계속 참가중이고 다른분들과 여러번 팀도 이루다보니 인사도 … 누구 중간 쉬는시간마다 얘기도 나눌 수있는 분들이 많아졌어요😝 스웻선데이에 항상 좋으신 분들만 오시는 거 같아 분위기도 언제나 좋은거 같아요! 아침에는 좀 피곤했는데 스웻선데이 하고 나면 오히려 집갈때 더 쌩쌩해집니다...! 체력증진 뿐 아니라 정신도 건강하게 해주셔서 감사드립니다😊']
+];
+$('rv').innerHTML=REV.map(r=>`<article>${r[0]?`<time>${esc(r[0])}</time>`:''}<p>${esc(r[1])}</p></article>`).join('');
+
+/* 공간 사진 */
+const PH=[['g-hall','시즌 2 체육관 전체 모습'],['g-rings','링과 로프, 벽의 Ultimate 로고'],['g-pillar','파란 ULTIMATE 글씨 기둥과 리그'],['g-rig','풀업 리그'],['g-balls','월볼과 케틀벨'],['g-rowers','로잉 머신'],['g-bells','덤벨 랙'],['g-boxes','점프 박스']];
+$('ph').innerHTML=PH.map((p,i)=>`<img src="img/${p[0]}.jpg" alt="${p[1]}" loading="${i<2?'eager':'lazy'}">`).join('');
+
+/* 수업 FLOW: 보드게임 말판 */
+const FL=[['스트레칭',5,'s'],['워밍업',10,'w'],['운동 설명',5,'l'],['동작 연습',5,'l'],['운동 1',15,'x'],['휴식',5,'r'],['동작 연습',5,'l'],['운동 2',20,'x'],['휴식 및\n스트레칭',10,'s']];
+const TC={s:['#f6cfae','#2b1712'],w:['#f39a16','#2b1712'],l:['#fffaf1','#2b1712'],x:['#b3261e','#ffffff'],r:['#ddd2c5','#2b1712']};
+const INK='#2b1712',TW=100,TH=78,X0=30,RY=[8,140,272];
+const pos=i=>{const r=Math.floor(i/3),c=i%3;return {x:X0+(r==1?2-c:c)*TW,y:RY[r]}};
+const tile=(f,i)=>{const p=pos(i),c=TC[f[2]],L=f[0].split('\n');
+ return `<g transform="translate(${p.x} ${p.y})">
+ <rect width="${TW}" height="${TH}" fill="${c[0]}" stroke="${INK}" stroke-width="2"/>
+ <text x="9" y="21" font-size="${L.length>1?12.5:14}" font-weight="700" fill="${c[1]}">${L.map((s,k)=>`<tspan x="9" dy="${k?'1.15em':0}">${s}</tspan>`).join('')}</text>
+ <text x="${TW-9}" y="${TH-11}" text-anchor="end" fill="${c[1]}"><tspan font-family="Black Han Sans,sans-serif" font-size="30">${f[1]}</tspan><tspan font-size="13" font-weight="700" dx="2">분</tspan></text></g>`};
+/* 줄과 줄을 잇는 칸 */
+const link=(x,y1,y2)=>`<rect x="${x}" y="${y1}" width="40" height="${y2-y1}" fill="#fffaf1" stroke="${INK}" stroke-width="2"/><path d="M${x+20} ${y1+12} V${y2-14} M${x+13} ${y2-21} L${x+20} ${y2-13} L${x+27} ${y2-21}" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
+$('board').innerHTML=`<svg viewBox="0 0 360 358" role="img" aria-label="수업 흐름: ${FL.map(f=>f[0].replace('\n',' ')+' '+f[1]+'분').join(', ')}">
+ ${link(X0+2*TW+40,RY[0]+TH,RY[1])}${link(X0+20,RY[1]+TH,RY[2])}
+ ${FL.map(tile).join('')}
+</svg>`;
+
+/* 카드 넘기기 */
+const deck=$('deck'),cards=[...deck.children];
+$('bars').innerHTML=cards.map(()=>'<i></i>').join('');
+const bars=[...$('bars').children];
+const idx=()=>Math.round(deck.scrollLeft/(deck.clientWidth+10));
+let last=0;const upd=()=>{const i=idx();last=i;bars.forEach((b,j)=>b.classList.toggle('on',j<=i));$('ct').textContent=`${i+1} / ${cards.length}`};
+const go=i=>{i=Math.max(0,Math.min(cards.length-1,i));deck.scrollTo({left:i*(deck.clientWidth+10),behavior:'smooth'})};
+$('pv').onclick=()=>go(idx()-1);$('nx').onclick=()=>go(idx()+1);
+deck.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(idx()+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(idx()-1)}});
+deck.addEventListener('scroll',upd,{passive:true});upd();
+/* 가로 스와이프: 손가락, 마우스 끌기, 트랙패드 모두 */
+let sx=null,sy=0;
+deck.addEventListener('pointerdown',e=>{if(e.button>0)return;sx=e.clientX;sy=e.clientY});
+const end=e=>{if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;
+ if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.2)go(last+(dx<0?1:-1))};
+deck.addEventListener('pointerup',end);deck.addEventListener('pointerleave',end);
+deck.addEventListener('pointercancel',()=>{sx=null});
+let wl=0;deck.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();if(Math.abs(e.deltaX)>20&&Date.now()-wl>600){wl=Date.now();go(last+(e.deltaX>0?1:-1))}}},{passive:false});
+deck.addEventListener('dragstart',e=>e.preventDefault());
+addEventListener('resize',()=>deck.scrollTo({left:last*(deck.clientWidth+10)}));
+
+$('go').addEventListener('click',e=>{e.preventDefault();toast('신청 링크를 받으면 여기에 연결할게요')});
+const Q=encodeURIComponent('얼티밋트레이닝 이수점');
+$('nvm').href='https://map.naver.com/p/search/'+Q;$('kkm').href='https://map.kakao.com/?q='+Q;
+$('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('서울특별시 동작구 동작대로13길 12');toast('주소를 복사했어요')}catch(err){toast('복사가 막혀 있어요. 주소를 길게 눌러 복사해 주세요')}});
+}
+</script>
+</body>
+</html>
